@@ -224,6 +224,29 @@ overlay.addEventListener("click", () => {
 video.addEventListener("play", () => {
 
     overlay.style.display = "none";
+//<script>
+
+let adCount = 0;
+const maxAds = 3;
+
+const adTimer = setInterval(() => {
+
+    if(adCount >= maxAds){
+        clearInterval(adTimer);
+        return;
+    }
+
+    document.getElementById("adPopup").style.display = "flex";
+
+    adCount++;
+
+}, 10000); // 10 detik
+
+document.getElementById("closeAd").addEventListener("click", () => {
+
+    document.getElementById("adPopup").style.display = "none";
+
+    overlay.style.display = "none";
 
 });
 
